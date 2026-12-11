@@ -24,6 +24,26 @@ const q = JSON.stringify;
     location: 'https://example.com/foo.tar.gz',
     extension: 'gz',
   },
+  {
+    location: 'file:///app/config.mjs?v=1.0',
+    extension: 'mjs',
+  },
+  {
+    location: 'file:///app/helper.cjs#init',
+    extension: 'cjs',
+  },
+  {
+    location: 'https://example.com/foo.tar.gz?v=1.0#section',
+    extension: 'gz',
+  },
+  {
+    location: 'https://example.com/?query=1',
+    extension: '',
+  },
+  {
+    location: 'https://example.com/#fragment',
+    extension: '',
+  },
 ].forEach(c => {
   test(`parseExtension(${q(c.location)}) -> ${q(c.extension)}`, t => {
     t.plan(1);

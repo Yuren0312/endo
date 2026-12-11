@@ -9,11 +9,17 @@
  * @returns {string}
  */
 export const parseExtension = location => {
-  const lastSlash = location.lastIndexOf('/');
+  // Ignore any query string or fragment, just as `new URL(location).pathname`
+  // does. A relative specifier such as `./config.mjs?v=1.0` would otherwise
+  // resolve its extension from the query (`0`) rather than the path (`mjs`).
+  const queryOrFragment = location.search(/[?#]/);
+  const pathname =
+    queryOrFragment < 0 ? location : location.slice(0, queryOrFragment);
+  const lastSlash = pathname.lastIndexOf('/');
   if (lastSlash < 0) {
     return '';
   }
-  const base = location.slice(lastSlash + 1);
+  const base = pathname.slice(lastSlash + 1);
   const lastDot = base.lastIndexOf('.');
   if (lastDot < 0) {
     return '';
